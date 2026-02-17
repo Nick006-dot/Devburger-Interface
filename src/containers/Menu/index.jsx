@@ -38,9 +38,7 @@ export function Menu() {
     async function loadProducts() {
       const { data } = await api.get("/products");
 
-      const newProducts = data
-        .filter(product => product.offer)
-        .map(product => ({
+      const newProducts = data.map(product => ({
           ...product,
           currencyValue: formatPrice(product.price),
         }));
